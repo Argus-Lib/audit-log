@@ -1,6 +1,6 @@
 # audit-log — tamper-evident security audit log
 
-> Part of the [Argus](../README.md) security family.
+> Part of the [Argus](https://github.com/Argus-Lib) security family.
 
 A hash-chained, append-only audit log. Each entry links to the previous via
 `HMAC(secret, seq|ts|event|canonicalJSON(data)|prev)`, so any tampering,
