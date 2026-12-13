@@ -1,0 +1,67 @@
+{
+  "$comment": "hashEntry = base64url-no-pad(HMAC-SHA256(secret, `${seq}|${ts}|${event}|${canonicalJson(data)}|${prev}`)). GENESIS = 32 zero bytes b64url.",
+  "secret": "audit-secret-0123456789",
+  "genesis": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "chain": [
+    {
+      "seq": 0,
+      "ts": 1700000000,
+      "event": "login",
+      "data": {
+        "user": "alice",
+        "ip": "1.2.3.4"
+      },
+      "prev": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "hash": "w2Sa-i5_j2V4xeHuOaXOoNJUXnbgvl6daPf-IIwEFIg"
+    },
+    {
+      "seq": 1,
+      "ts": 1700000001,
+      "event": "logout",
+      "data": {
+        "user": "alice"
+      },
+      "prev": "w2Sa-i5_j2V4xeHuOaXOoNJUXnbgvl6daPf-IIwEFIg",
+      "hash": "AgLIxEWQP1_7aAd-3LZ1QFpy9VFbCcAmx_FKpY58uQE"
+    },
+    {
+      "seq": 2,
+      "ts": 1700000002,
+      "event": "delete",
+      "data": {
+        "target": "x",
+        "by": "bob"
+      },
+      "prev": "AgLIxEWQP1_7aAd-3LZ1QFpy9VFbCcAmx_FKpY58uQE",
+      "hash": "ai0xNHO7dU7jHDgTSExuj4plXV5D_WDjs4WgE2jt2I0"
+    }
+  ],
+  "canonical": [
+    {
+      "input": {
+        "b": 2,
+        "a": 1
+      },
+      "expect": "{\"a\":1,\"b\":2}"
+    },
+    {
+      "input": {
+        "z": {
+          "y": 1,
+          "x": 2
+        }
+      },
+      "expect": "{\"z\":{\"x\":2,\"y\":1}}"
+    },
+    {
+      "input": [
+        3,
+        {
+          "b": 1,
+          "a": 2
+        }
+      ],
+      "expect": "[3,{\"a\":2,\"b\":1}]"
+    }
+  ]
+}
